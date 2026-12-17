@@ -1,0 +1,22 @@
+{% extends "accounts/base.html" %}
+{% block title %}Create account | Nova{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-aside"><div class="eyebrow">JOIN THE COMMUNITY</div><h1>Make room for<br><span>what matters.</span></h1><p>Create your Nova account in just a few steps.</p><div class="aside-note">✦ &nbsp; Your account. Your space.</div></div>
+  <div class="auth-card"><div class="form-heading"><div class="eyebrow">GET STARTED</div><h2>Create account</h2><p>Fill in your details to get started.</p></div>
+    <form method="post" novalidate>{% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}
+        <div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          <div class="input-wrap">{{ field }}{% if "password" in field.name %}<button class="show-pass" type="button" data-toggle-password="{{ field.id_for_label }}" aria-label="Show password">Show</button>{% endif %}</div>
+          {% if field.name == "password1" %}<div class="strength"><div class="strength-track"><span id="strength-bar"></span></div><small id="strength-text">Use at least 8 characters.</small></div>{% endif %}
+          {% if field.help_text %}<div class="help">{{ field.help_text|safe }}</div>{% endif %}
+          {% if field.errors %}<div class="field-error">{{ field.errors }}</div>{% endif %}
+        </div>
+      {% endfor %}
+      <button class="btn primary full" type="submit">Create my account <span>→</span></button>
+    </form>
+    <p class="switch-auth">Already registered? <a href="{% url 'login' %}">Sign in</a></p>
+  </div>
+</section>
+{% endblock %}

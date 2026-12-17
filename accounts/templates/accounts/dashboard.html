@@ -1,0 +1,19 @@
+{% extends "accounts/base.html" %}
+{% block title %}Dashboard | Nova{% endblock %}
+{% block content %}
+<section class="dashboard">
+<div class="eyebrow"><span class="pulse"></span> PRIVATE ACCOUNT AREA</div>
+<h1>Hello, <span>{{ user.first_name|default:user.username }}</span> 👋</h1>
+<p class="lead">Your personal workspace. Upload and manage your own files below.</p>
+<div class="dash-grid">
+<article class="dash-card profile-card"><div class="dash-icon">◎</div><small>YOUR PROFILE</small><h2>{{ user.username }}</h2><p>{{ user.email|default:"No email added" }}</p><span class="status"><i></i> Authenticated</span></article>
+<article class="dash-card"><div class="dash-icon">◇</div><small>ACCOUNT SECURITY</small><h2>Protected</h2><p>Django sessions and CSRF middleware are enabled.</p></article>
+<article class="dash-card"><div class="dash-icon">▦</div><small>ACCOUNT CREATED</small><h2>{{ user.date_joined|date:"M d, Y" }}</h2><p>Your Nova journey started here.</p></article>
+</div>
+<section class="panel-section"><h2>Upload a file</h2><p>PDF, DOCX, TXT, PNG or JPG · Maximum 5 MB</p>
+<form method="post" enctype="multipart/form-data" class="upload-form">{% csrf_token %}{{ upload_form.file }}{% if upload_form.file.errors %}<p class="form-error">{{ upload_form.file.errors }}</p>{% endif %}<button class="btn" type="submit">Upload file</button></form></section>
+<section class="panel-section"><h2>Your files ({{ uploads|length }})</h2>
+{% for item in uploads %}<div class="file-row"><div><strong>{{ item.original_name }}</strong><small>{{ item.size|filesizeformat }} · {{ item.uploaded_at|date:"M d, Y H:i" }}</small></div><div class="file-actions"><a class="btn secondary" href="{% url 'download_file' item.pk %}">Download</a><form method="post" action="{% url 'delete_file' item.pk %}">{% csrf_token %}<button class="btn danger" type="submit">Delete</button></form></div></div>{% empty %}<p>No files uploaded yet.</p>{% endfor %}</section>
+{% if user.is_staff %}<a class="btn" href="{% url 'admin_panel' %}">Open admin panel</a>{% endif %}
+<form method="post" action="{% url 'logout' %}" class="logout-form">{% csrf_token %}<button class="btn secondary" type="submit">Sign out securely</button></form>
+</section>{% endblock %}

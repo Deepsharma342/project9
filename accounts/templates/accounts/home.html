@@ -1,0 +1,31 @@
+{% extends "accounts/base.html" %}
+{% block title %}Nova | Welcome{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span> YOUR SPACE, SIMPLIFIED</div>
+    <h1>A better way to<br><span>manage your space.</span></h1>
+    <p class="lead">A clean, secure account portal built with Django. Create your account, sign in, and explore your personal dashboard.</p>
+    <div class="hero-actions">
+      {% if user.is_authenticated %}<a class="btn primary" href="{% url 'dashboard' %}">Go to dashboard <span>→</span></a>
+      {% else %}<a class="btn primary" href="{% url 'register' %}">Get started <span>→</span></a><a class="btn secondary" href="{% url 'login' %}">I have an account</a>{% endif %}
+    </div>
+    <div class="trust"><span class="check">✓</span> Django authentication <span class="check">✓</span> CSRF-protected forms</div>
+  </div>
+  <div class="hero-art">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="glass-card">
+      <div class="card-top"><span class="mini-logo">N</span><span class="online"><i></i> SECURE SPACE</span></div>
+      <div class="avatar">✦</div><div class="art-title">Your dashboard</div><div class="art-sub">Everything in one place.</div>
+      <div class="fake-line wide"></div><div class="fake-line"></div>
+      <div class="stat-row"><div><b>01</b><small>ACCOUNT</small></div><div><b>24/7</b><small>ACCESS</small></div><div><b>✓</b><small>PROTECTED</small></div></div>
+    </div>
+    <div class="floating-tag">✧ Simple. Secure. Yours.</div>
+  </div>
+</section>
+<section class="feature-row">
+  <article><div class="feature-icon">⌘</div><h3>Simple access</h3><p>Register and sign in with a familiar, responsive interface.</p></article>
+  <article><div class="feature-icon">◇</div><h3>Built-in security</h3><p>Django handles password hashing, sessions and CSRF validation.</p></article>
+  <article><div class="feature-icon">▦</div><h3>Personal dashboard</h3><p>Your dashboard is available only after authentication.</p></article>
+</section>
+{% endblock %}

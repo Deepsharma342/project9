@@ -1,0 +1,17 @@
+{% extends "accounts/base.html" %}
+{% block title %}Sign in | Nova{% endblock %}
+{% block content %}
+<section class="auth-layout login-layout">
+  <div class="auth-aside"><div class="eyebrow">WELCOME BACK</div><h1>Your space is<br><span>waiting for you.</span></h1><p>Sign in to continue to your personal dashboard.</p><div class="aside-note">✦ &nbsp; Good to have you back.</div></div>
+  <div class="auth-card"><div class="form-heading"><div class="eyebrow">SIGN IN</div><h2>Welcome back</h2><p>Enter your account details below.</p></div>
+    <form method="post">{% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-errors">Your username or password was not accepted. Please try again.</div>{% endif %}
+      <div class="field"><label for="{{ form.username.id_for_label }}">Username</label>{{ form.username }}{% if form.username.errors %}<div class="field-error">{{ form.username.errors }}</div>{% endif %}</div>
+      <div class="field"><label for="{{ form.password.id_for_label }}">Password</label><div class="input-wrap">{{ form.password }}<button class="show-pass" type="button" data-toggle-password="{{ form.password.id_for_label }}">Show</button></div>{% if form.password.errors %}<div class="field-error">{{ form.password.errors }}</div>{% endif %}</div>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn primary full" type="submit">Sign in <span>→</span></button>
+    </form>
+    <p class="switch-auth">New to Nova? <a href="{% url 'register' %}">Create an account</a></p>
+  </div>
+</section>
+{% endblock %}
